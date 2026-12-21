@@ -1,0 +1,874 @@
+/* =========================================================
+   PORTFOLIO DAVID ELION — BTS SIO option SISR
+   Fichier : css/style.css
+   Direction de style : « Fiche technique » (bleu marine, sobre)
+   Approche « mobile d'abord » : le style de base vise le
+   téléphone, puis les @media l'adaptent aux grands écrans.
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. VARIABLES (thème clair par défaut)
+   Chaque couleur et chaque police est définie une seule fois.
+   --------------------------------------------------------- */
+:root {
+  /* Couleurs principales */
+  --couleur-primaire: #0B2A66;      /* bleu marine (comme le CV) */
+  --couleur-accent: #0E7490;        /* bleu-cyan pour les détails */
+  --couleur-fond: #F7F8FA;          /* blanc cassé */
+  --couleur-surface: #FFFFFF;       /* fond des cartes */
+  --couleur-texte: #1A2233;         /* texte principal */
+  --couleur-texte-doux: #4A5568;    /* texte secondaire */
+  --couleur-bordure: #D6DCE5;       /* bordures fines */
+  --couleur-quadrillage: rgba(11, 42, 102, 0.05);
+
+  /* Étiquette « À compléter » */
+  --couleur-alerte-fond: #FEF3C7;
+  --couleur-alerte-texte: #78350F;
+
+  /* Polices déjà installées sur l'ordinateur (pas de Google Fonts) */
+  --police-texte: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --police-mono: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+
+  /* Dimensions */
+  --largeur-max: 1100px;
+  --rayon: 8px;
+  --espace: 1rem;
+  --ombre: 0 2px 8px rgba(11, 42, 102, 0.08);
+  --transition: 0.25s ease;
+}
+
+/* Thème sombre : seules les variables changent */
+[data-theme="sombre"] {
+  --couleur-primaire: #93B4F5;
+  --couleur-accent: #5CC8DE;
+  --couleur-fond: #0D1320;
+  --couleur-surface: #151D2E;
+  --couleur-texte: #E6EAF2;
+  --couleur-texte-doux: #A9B4C7;
+  --couleur-bordure: #2A3550;
+  --couleur-quadrillage: rgba(147, 180, 245, 0.05);
+  --couleur-alerte-fond: #3B2F0B;
+  --couleur-alerte-texte: #FCD34D;
+  --ombre: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+
+/* ---------------------------------------------------------
+   2. REMISE À ZÉRO ET BASE
+   --------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-fond);
+  /* Fond quadrillé léger, comme un schéma réseau */
+  background-image:
+    linear-gradient(var(--couleur-quadrillage) 1px, transparent 1px),
+    linear-gradient(90deg, var(--couleur-quadrillage) 1px, transparent 1px);
+  background-size: 24px 24px;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--couleur-accent);
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+  color: var(--couleur-primaire);
+}
+
+/* Contour visible pour la navigation au clavier */
+:focus-visible {
+  outline: 3px solid var(--couleur-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+
+/* ---------------------------------------------------------
+   3. LIEN D'ÉVITEMENT (accessibilité)
+   Caché jusqu'à ce qu'on appuie sur Tab.
+   --------------------------------------------------------- */
+.lien-evitement {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--couleur-primaire);
+  color: var(--couleur-surface);
+  border-radius: var(--rayon);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.lien-evitement:focus {
+  top: 1rem;
+}
+
+
+/* ---------------------------------------------------------
+   4. EN-TÊTE ET MENU
+   --------------------------------------------------------- */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--couleur-surface);
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.entete__contenu {
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 0.75rem var(--espace);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Logo « DE » */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--couleur-texte);
+  font-weight: 700;
+  margin-right: auto; /* pousse les boutons à droite */
+}
+
+.logo__badge {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: var(--rayon);
+  background: var(--couleur-primaire);
+  color: var(--couleur-surface);
+  font-family: var(--police-mono);
+  font-size: 0.95rem;
+}
+
+/* Boutons de l'en-tête (menu et thème) */
+.menu-bouton,
+.theme-bouton {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  background: transparent;
+  color: var(--couleur-texte);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* Bouton « burger » : 3 barres */
+.menu-bouton {
+  display: none; /* affiché seulement si JavaScript est actif (voir plus bas) */
+  gap: 4px;
+  align-content: center;
+}
+
+.menu-bouton__barre {
+  display: block;
+  width: 1.3rem;
+  height: 2px;
+  background: currentColor;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* Les 3 barres forment une croix quand le menu est ouvert */
+.menu-bouton[aria-expanded="true"] .menu-bouton__barre:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.menu-bouton[aria-expanded="true"] .menu-bouton__barre:nth-child(2) {
+  opacity: 0;
+}
+.menu-bouton[aria-expanded="true"] .menu-bouton__barre:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Navigation */
+.nav {
+  width: 100%;
+}
+
+.nav__liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nav__lien {
+  display: block;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--rayon);
+  color: var(--couleur-texte);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav__lien:hover {
+  background: var(--couleur-fond);
+}
+
+/* Page en cours */
+.nav__lien[aria-current="page"] {
+  color: var(--couleur-primaire);
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--couleur-accent);
+}
+
+/* Si JavaScript fonctionne : menu replié sur mobile */
+.js .menu-bouton {
+  display: grid;
+}
+
+.js .nav {
+  display: none;
+}
+
+.js .nav.nav--ouverte {
+  display: block;
+}
+
+
+/* ---------------------------------------------------------
+   5. MISE EN PAGE GÉNÉRALE
+   --------------------------------------------------------- */
+.conteneur {
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 2rem var(--espace) 3rem;
+}
+
+.section {
+  margin-bottom: 3rem;
+}
+
+.section__titre {
+  font-size: 1.6rem;
+  margin: 0 0 1rem;
+}
+
+/* Petit libellé façon terminal : « // compétences » */
+.etiquette {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--police-mono);
+  font-size: 0.85rem;
+  color: var(--couleur-accent);
+}
+
+.intro {
+  color: var(--couleur-texte-doux);
+  max-width: 70ch;
+}
+
+
+/* ---------------------------------------------------------
+   6. ACCROCHE (haut de page)
+   --------------------------------------------------------- */
+.hero {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.5rem;
+  margin-bottom: 3rem;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+}
+
+.hero__titre {
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+}
+
+.hero__sous-titre {
+  margin: 0 0 1rem;
+  color: var(--couleur-texte-doux);
+  font-size: 1.1rem;
+}
+
+/* Emplacement de la photo (en attendant la vraie) */
+.hero__photo {
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--couleur-primaire);
+  color: var(--couleur-surface);
+  font-family: var(--police-mono);
+  font-size: 2.5rem;
+  border: 4px solid var(--couleur-bordure);
+  object-fit: cover;
+}
+
+
+/* ---------------------------------------------------------
+   7. BOUTONS
+   --------------------------------------------------------- */
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.65rem 1.2rem;
+  border-radius: var(--rayon);
+  background: var(--couleur-primaire);
+  color: var(--couleur-surface);
+  text-decoration: none;
+  font-weight: 600;
+  border: 2px solid var(--couleur-primaire);
+  transition: transform var(--transition);
+}
+
+.bouton:hover {
+  transform: translateY(-2px);
+}
+
+.bouton--secondaire {
+  background: transparent;
+  color: var(--couleur-primaire);
+}
+
+
+/* ---------------------------------------------------------
+   8. CARTES ET GRILLES
+   --------------------------------------------------------- */
+.grille {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+.carte {
+  padding: 1.25rem;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.carte:hover {
+  transform: translateY(-3px);
+  border-color: var(--couleur-accent);
+}
+
+.carte__titre {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.carte p:last-child,
+.carte ul:last-child {
+  margin-bottom: 0;
+}
+
+/* Chiffres clés */
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.chiffre {
+  text-align: center;
+  padding: 1rem;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+}
+
+.chiffre__valeur {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--couleur-primaire);
+  font-family: var(--police-mono);
+}
+
+.chiffre__libelle {
+  color: var(--couleur-texte-doux);
+  font-size: 0.9rem;
+}
+
+
+/* ---------------------------------------------------------
+   9. FRISE CHRONOLOGIQUE (liste ordonnée <ol>)
+   --------------------------------------------------------- */
+.frise {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  border-left: 2px solid var(--couleur-bordure);
+}
+
+.frise__item {
+  position: relative;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+}
+
+/* Point sur la ligne */
+.frise__item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.5rem - 7px);
+  top: 1.3rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--couleur-accent);
+  border: 2px solid var(--couleur-fond);
+}
+
+.frise__date {
+  font-family: var(--police-mono);
+  font-size: 0.85rem;
+  color: var(--couleur-accent);
+}
+
+.frise__item h3 {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+.frise__item p {
+  margin: 0;
+}
+
+
+/* ---------------------------------------------------------
+   10. COMPÉTENCES ET NIVEAUX (3 paliers)
+   --------------------------------------------------------- */
+.liste-competences {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.liste-competences li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed var(--couleur-bordure);
+}
+
+.liste-competences li:last-child {
+  border-bottom: none;
+}
+
+/* Le niveau est écrit en toutes lettres + 3 points visuels */
+.niveau {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-family: var(--police-mono);
+  color: var(--couleur-texte-doux);
+  white-space: nowrap;
+}
+
+.niveau::before {
+  content: "";
+  width: 30px;
+  height: 8px;
+  /* 3 points : le premier plein, les deux autres vides */
+  background:
+    radial-gradient(circle, var(--couleur-accent) 3px, transparent 3.5px) 0 0 / 10px 8px no-repeat,
+    radial-gradient(circle, var(--couleur-bordure) 3px, transparent 3.5px) 10px 0 / 10px 8px no-repeat,
+    radial-gradient(circle, var(--couleur-bordure) 3px, transparent 3.5px) 20px 0 / 10px 8px no-repeat;
+}
+
+.niveau--aise::before {
+  background:
+    radial-gradient(circle, var(--couleur-accent) 3px, transparent 3.5px) 0 0 / 10px 8px no-repeat,
+    radial-gradient(circle, var(--couleur-accent) 3px, transparent 3.5px) 10px 0 / 10px 8px no-repeat,
+    radial-gradient(circle, var(--couleur-bordure) 3px, transparent 3.5px) 20px 0 / 10px 8px no-repeat;
+}
+
+.niveau--maitrise::before {
+  background:
+    radial-gradient(circle, var(--couleur-accent) 3px, transparent 3.5px) 0 0 / 10px 8px no-repeat,
+    radial-gradient(circle, var(--couleur-accent) 3px, transparent 3.5px) 10px 0 / 10px 8px no-repeat,
+    radial-gradient(circle, var(--couleur-accent) 3px, transparent 3.5px) 20px 0 / 10px 8px no-repeat;
+}
+
+
+/* ---------------------------------------------------------
+   11. ÉTIQUETTE « À COMPLÉTER »
+   --------------------------------------------------------- */
+.a-completer {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  background: var(--couleur-alerte-fond);
+  color: var(--couleur-alerte-texte);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+
+/* ---------------------------------------------------------
+   12. TABLEAUX
+   Le conteneur permet le défilement horizontal sur mobile.
+   --------------------------------------------------------- */
+.tableau-conteneur {
+  overflow-x: auto;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+caption {
+  padding: 0.75rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--couleur-texte-doux);
+}
+
+th,
+td {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+th {
+  background: var(--couleur-primaire);
+  color: var(--couleur-surface);
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--couleur-fond);
+}
+
+/* Case cochée dans le tableau de synthèse */
+.coche {
+  text-align: center;
+  color: var(--couleur-accent);
+  font-weight: 700;
+}
+
+
+/* ---------------------------------------------------------
+   13. CODE, LISTES DE DÉFINITIONS ET FIGURES
+   --------------------------------------------------------- */
+pre {
+  overflow-x: auto;
+  padding: 1rem;
+  background: #0D1320;
+  color: #E6EAF2;
+  border-radius: var(--rayon);
+  font-family: var(--police-mono);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+code {
+  font-family: var(--police-mono);
+  font-size: 0.9em;
+}
+
+/* Paires « intitulé : valeur » */
+.infos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+.infos dt {
+  font-weight: 700;
+  color: var(--couleur-primaire);
+}
+
+.infos dd {
+  margin: 0 0 0.6rem;
+}
+
+/* Captures d'écran */
+.figure {
+  margin: 1.5rem 0;
+}
+
+.figure img {
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+}
+
+.figure figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--couleur-texte-doux);
+  font-style: italic;
+}
+
+/* Emplacement d'une capture pas encore faite */
+.capture-attente {
+  display: grid;
+  place-items: center;
+  min-height: 140px;
+  padding: 1rem;
+  border: 2px dashed var(--couleur-bordure);
+  border-radius: var(--rayon);
+  color: var(--couleur-texte-doux);
+  text-align: center;
+  font-family: var(--police-mono);
+  font-size: 0.85rem;
+}
+
+/* Organigramme simple */
+.organigramme {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.organigramme li {
+  padding: 0.6rem 1.2rem;
+  min-width: 220px;
+  text-align: center;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+}
+
+.organigramme li:not(:last-child)::after {
+  content: "↓";
+  display: block;
+  color: var(--couleur-accent);
+}
+
+.organigramme .moi {
+  border: 2px solid var(--couleur-accent);
+  font-weight: 700;
+}
+
+
+/* ---------------------------------------------------------
+   14. FICHES PROJET (E6) ET ARTICLES DE VEILLE
+   --------------------------------------------------------- */
+.fiche {
+  padding: 1.5rem;
+  margin-bottom: 2.5rem;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-left: 4px solid var(--couleur-accent);
+  border-radius: var(--rayon);
+  scroll-margin-top: 5rem; /* évite que l'en-tête cache le titre */
+}
+
+.fiche h2 {
+  margin-top: 0;
+}
+
+.fiche h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.article-veille {
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+}
+
+.article-veille__meta {
+  font-family: var(--police-mono);
+  font-size: 0.85rem;
+  color: var(--couleur-accent);
+}
+
+.article-veille h3 {
+  margin: 0.3rem 0 0.6rem;
+  font-size: 1.1rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--couleur-bordure);
+  font-size: 0.8rem;
+  color: var(--couleur-texte-doux);
+}
+
+
+/* ---------------------------------------------------------
+   15. PIED DE PAGE
+   --------------------------------------------------------- */
+.pied {
+  background: #0B2A66; /* toujours bleu marine, même en sombre */
+  color: #E6EAF2;
+}
+
+.pied__contenu {
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 2rem var(--espace);
+  display: grid;
+  gap: 1rem;
+}
+
+.pied a {
+  color: #FFFFFF;
+}
+
+.pied p {
+  margin: 0;
+}
+
+
+/* ---------------------------------------------------------
+   16. ANIMATIONS LÉGÈRES
+   Les éléments .apparition apparaissent en douceur au défilement
+   (la classe .est-visible est ajoutée par js/main.js).
+   --------------------------------------------------------- */
+.js .apparition {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.js .apparition.est-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Si l'utilisateur a demandé moins d'animations : on coupe tout */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .apparition {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   17. TABLETTE (à partir de 768 px)
+   --------------------------------------------------------- */
+@media (min-width: 768px) {
+  .hero {
+    grid-template-columns: auto 1fr;
+    padding: 2rem;
+  }
+
+  .hero__titre {
+    font-size: 2.5rem;
+  }
+
+  .grille {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chiffres {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .infos {
+    grid-template-columns: 220px 1fr;
+  }
+
+  .infos dd {
+    margin-bottom: 0.25rem;
+  }
+
+  .pied__contenu {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   18. ORDINATEUR (à partir de 1024 px)
+   Le menu s'affiche en ligne, le bouton burger disparaît.
+   --------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .js .menu-bouton {
+    display: none;
+  }
+
+  .js .nav,
+  .nav {
+    display: block;
+    width: auto;
+    order: 2;
+  }
+
+  .nav__liste {
+    flex-direction: row;
+  }
+
+  .nav__lien[aria-current="page"] {
+    box-shadow: inset 0 -3px 0 var(--couleur-accent);
+  }
+
+  .theme-bouton {
+    order: 3;
+  }
+
+  .grille--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
