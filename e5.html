@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- ==========================================================
+       PORTFOLIO DAVID ELION – BTS SIO SISR
+       Fichier : e5.html
+       Rôle : tableau de synthèse des réalisations + fiches
+       ========================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Titre et description propres à cette page (référencement) -->
+  <title>Épreuve E5 – Tableau de synthèse | David Elion</title>
+  <meta name="description" content="Tableau de synthèse E5 de David Elion, étudiant en BTS SIO option SISR : réalisations, compétences couvertes et fiches détaillées.">
+
+  <!-- Chemins relatifs : fonctionnent sur le PC et sur GitHub Pages -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Petits styles propres à cette page (tableau et fiches) -->
+  <style>
+    /* Le tableau défile horizontalement sur mobile au lieu de déborder */
+    .table-wrapper { overflow-x: auto; margin-top: 1.5rem; }
+    .table-synthese { width: 100%; border-collapse: collapse; background: var(--couleur-surface); min-width: 720px; }
+    .table-synthese caption { text-align: left; padding: 0.5rem 0; color: var(--couleur-texte-doux); }
+    .table-synthese th,
+    .table-synthese td { border: 1px solid var(--couleur-bordure); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+    .table-synthese thead th { background: var(--couleur-primaire); color: var(--couleur-surface); }
+    .table-synthese td.coche { text-align: center; font-weight: 700; color: var(--couleur-accent); }
+
+    /* Étiquette jaune pour les informations manquantes */
+    .a-completer { display: inline-block; background: var(--couleur-a-completer); color: var(--couleur-a-completer-texte); padding: 0.1rem 0.5rem; border-radius: var(--rayon); font-size: 0.85em; font-weight: 600; }
+
+    /* Encadré d'avertissement */
+    .note { border-left: 4px solid var(--couleur-accent); background: var(--couleur-surface); padding: 0.75rem 1rem; border-radius: var(--rayon); margin-top: 1rem; }
+
+    /* Fiches de réalisation */
+    .fiche { margin-top: 2rem; }
+    .fiche dl { display: grid; grid-template-columns: 1fr; gap: 0.25rem 1rem; margin: 1rem 0 0; }
+    .fiche dt { font-weight: 700; color: var(--couleur-primaire); }
+    .fiche dd { margin: 0 0 0.75rem; }
+    @media (min-width: 768px) {
+      .fiche dl { grid-template-columns: 220px 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Lien d'évitement : premier élément atteint avec la touche Tab -->
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <!-- ===== EN-TÊTE (identique sur toutes les pages) ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">DE</span>
+        <span class="logo-texte">David Elion <small>BTS SIO · SISR</small></span>
+      </a>
+
+      <div class="header-actions">
+        <!-- Bouton du thème clair / sombre (géré par js/main.js) -->
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activer le thème sombre">🌙</button>
+
+        <!-- Bouton du menu mobile (3 barres) -->
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle-barre" aria-hidden="true"></span>
+          <span class="sr-only">Ouvrir le menu</span>
+        </button>
+      </div>
+
+      <!-- Menu principal : aria-current indique la page en cours -->
+      <nav class="site-nav" id="site-nav" aria-label="Menu principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Accueil</a></li>
+          <li><a class="nav-link" href="entreprise.html">Alternance</a></li>
+          <li><a class="nav-link" href="e5.html" aria-current="page">E5</a></li>
+          <li><a class="nav-link" href="veille.html">Veille</a></li>
+          <li><a class="nav-link" href="e6.html">E6</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== CONTENU PRINCIPAL ===== -->
+  <main id="contenu">
+
+    <!-- ---------- Introduction ---------- -->
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">épreuve E5</span>
+        <h1>Tableau de synthèse des réalisations</h1>
+        <p class="section-intro">
+          L'épreuve E5 évalue le bloc 1 du BTS SIO, « Support et mise à disposition de services informatiques ».
+          Mes réalisations proviennent de travaux pratiques réalisés en cours à INSTA Paris,
+          dans des environnements de test (maquettes Cisco Packet Tracer), et de projets personnels.
+        </p>
+        <p class="note">
+          ⚠️ La répartition des compétences ci-dessous est une <strong>proposition</strong>.
+          Elle doit être comparée au modèle officiel de tableau de synthèse fourni par l'école.
+          <span class="a-completer">À valider avec le professeur</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ---------- Tableau de synthèse ---------- -->
+    <section class="section" aria-labelledby="titre-tableau">
+      <div class="container">
+        <span class="eyebrow">synthèse</span>
+        <h2 id="titre-tableau">Réalisations et compétences couvertes</h2>
+
+        <!-- Le conteneur permet de faire défiler le tableau sur téléphone -->
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="titre-tableau">
+          <table class="table-synthese">
+            <caption>✓ = compétence mobilisée dans la réalisation</caption>
+            <thead>
+              <tr>
+                <th scope="col">Réalisation</th>
+                <th scope="col">Date</th>
+                <th scope="col">Cadre</th>
+                <th scope="col">Gérer le patrimoine informatique</th>
+                <th scope="col">Répondre aux incidents et demandes</th>
+                <th scope="col">Développer la présence en ligne</th>
+                <th scope="col">Travailler en mode projet</th>
+                <th scope="col">Mettre à disposition un service</th>
+                <th scope="col">Organiser son développement pro.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="#fiche-dhcp">Serveur DHCP et relais DHCP</a></th>
+                <td>2 nov. 2026</td>
+                <td>TP</td>
+                <td></td>
+                <td class="coche">✓</td>
+                <td></td>
+                <td></td>
+                <td class="coche">✓</td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#fiche-hsrp">Redondance de passerelle (HSRP)</a></th>
+                <td>2 nov. 2026</td>
+                <td>TP</td>
+                <td></td>
+                <td class="coche">✓</td>
+                <td></td>
+                <td></td>
+                <td class="coche">✓</td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#fiche-veille">Veille : les passkeys en entreprise</a></th>
+                <td>Nov. 2026</td>
+                <td>Personnel</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="coche">✓</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#fiche-portfolio">Portfolio publié sur GitHub Pages</a></th>
+                <td>Déc. 2026</td>
+                <td>Personnel</td>
+                <td></td>
+                <td></td>
+                <td class="coche">✓</td>
+                <td class="coche">✓</td>
+                <td></td>
+                <td class="coche">✓</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="note">
+          La colonne « Gérer le patrimoine informatique » n'est encore couverte par aucune réalisation.
+          <span class="a-completer">À compléter avec un prochain TP (inventaire, GLPI…)</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ---------- Fiches des réalisations ---------- -->
+    <section class="section" aria-labelledby="titre-fiches">
+      <div class="container">
+        <span class="eyebrow">fiches</span>
+        <h2 id="titre-fiches">Fiches des réalisations</h2>
+
+        <!-- Fiche 1 : DHCP -->
+        <article class="card fiche" id="fiche-dhcp">
+          <h3>Serveur DHCP et relais DHCP</h3>
+          <dl>
+            <dt>Contexte</dt>
+            <dd>Entreprise fictive (TP Cisco Packet Tracer) : deux réseaux locaux reliés par un routeur, un seul serveur DHCP.</dd>
+            <dt>Besoin</dt>
+            <dd>Attribuer automatiquement les adresses IP aux postes des deux réseaux, sans configurer chaque poste à la main.</dd>
+            <dt>Solution</dt>
+            <dd>Serveur DHCP avec deux plages d'adresses, et relais DHCP sur le routeur (commande <code>ip helper-address</code>).</dd>
+            <dt>Outils</dt>
+            <dd>Cisco Packet Tracer, routeur Cisco 1841, switchs, protocole DHCP.</dd>
+            <dt>Date et durée</dt>
+            <dd>2 novembre 2026 · durée : <span class="a-completer">À compléter</span></dd>
+            <dt>Mon rôle</dt>
+            <dd><span class="a-completer">À compléter (seul ou en binôme)</span></dd>
+            <dt>Difficulté</dt>
+            <dd>Faire communiquer les PC entre eux et réussir à les pinger correctement.</dd>
+            <dt>Solution trouvée</dt>
+            <dd><span class="a-completer">À compléter</span></dd>
+            <dt>Résultat</dt>
+            <dd>Chaque poste reçoit automatiquement son adresse, et le ping vers le serveur depuis l'autre réseau aboutit sans perte.</dd>
+          </dl>
+          <p><a href="e6.html">Voir la fiche détaillée en E6 →</a></p>
+        </article>
+
+        <!-- Fiche 2 : HSRP -->
+        <article class="card fiche" id="fiche-hsrp">
+          <h3>Redondance de passerelle (HSRP)</h3>
+          <dl>
+            <dt>Contexte</dt>
+            <dd>Entreprise fictive (TP Cisco Packet Tracer) : un réseau de postes et un réseau serveur reliés par des routeurs.</dd>
+            <dt>Besoin</dt>
+            <dd>Garantir la continuité de service si le routeur servant de passerelle tombe en panne.</dd>
+            <dt>Solution</dt>
+            <dd>Deux routeurs en HSRP partagent une adresse IP virtuelle : l'un est actif, l'autre prend le relais automatiquement.</dd>
+            <dt>Outils</dt>
+            <dd>Cisco Packet Tracer, routeurs Cisco 1841, switchs 2960, HSRP, RIP v2.</dd>
+            <dt>Date et durée</dt>
+            <dd>2 novembre 2026 · durée : <span class="a-completer">À compléter</span></dd>
+            <dt>Mon rôle</dt>
+            <dd><span class="a-completer">À compléter (seul ou en binôme)</span></dd>
+            <dt>Difficulté</dt>
+            <dd>Faire communiquer les PC entre eux et réussir à les pinger correctement.</dd>
+            <dt>Solution trouvée</dt>
+            <dd><span class="a-completer">À compléter</span></dd>
+            <dt>Résultat</dt>
+            <dd>Lors du test de basculement, le routeur en veille devient actif et le ping reprend après quelques secondes.</dd>
+          </dl>
+          <p><a href="e6.html">Voir la fiche détaillée en E6 →</a></p>
+        </article>
+
+        <!-- Fiche 3 : Veille -->
+        <article class="card fiche" id="fiche-veille">
+          <h3>Veille technologique : les passkeys en entreprise</h3>
+          <dl>
+            <dt>Question</dt>
+            <dd>Les passkeys peuvent-elles remplacer les mots de passe en entreprise ?</dd>
+            <dt>Méthode</dt>
+            <dd>15 à 20 minutes par jour, tri des articles en 3 catégories, vérification des sources et bilan hebdomadaire.</dd>
+            <dt>Sources</dt>
+            <dd>CCCS (Canada), NIST, ANSSI, Microsoft Learn, FIDO Alliance, IT-Connect.</dd>
+            <dt>Outil</dt>
+            <dd>Feedly</dd>
+            <dt>Compétence</dt>
+            <dd>Organiser son développement professionnel : se tenir informé et vérifier la fiabilité de l'information.</dd>
+          </dl>
+          <p><a href="veille.html">Voir la page Veille →</a></p>
+        </article>
+
+        <!-- Fiche 4 : Portfolio -->
+        <article class="card fiche" id="fiche-portfolio">
+          <h3>Portfolio publié sur GitHub Pages</h3>
+          <dl>
+            <dt>Besoin</dt>
+            <dd>Présenter mon parcours et mes réalisations pour les épreuves E5 et E6 et ma recherche d'alternance.</dd>
+            <dt>Solution</dt>
+            <dd>Site statique en HTML, CSS et JavaScript sans framework, publié gratuitement sur GitHub Pages.</dd>
+            <dt>Outils</dt>
+            <dd>HTML, CSS (variables, thème sombre, version mobile), JavaScript, GitHub, GitHub Pages.</dd>
+            <dt>Difficultés</dt>
+            <dd>
+              1. La page d'accueil s'affichait en texte brut : le fichier <code>index.html</code> contenait du CSS.<br>
+              2. Le bouton du thème sombre ne réagissait pas.
+            </dd>
+            <dt>Solutions</dt>
+            <dd>
+              1. J'ai vérifié la première ligne du fichier, qui doit être <code>&lt;!DOCTYPE html&gt;</code>, puis j'ai remis le bon contenu.<br>
+              2. J'ai vérifié que <code>js/main.js</code> était bien en ligne en ouvrant son adresse, puis j'ai corrigé le script.
+            </dd>
+            <dt>Résultat</dt>
+            <dd>Site en ligne : <a href="https://davidelion1142-cloud.github.io">davidelion1142-cloud.github.io</a></dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PIED DE PAGE (identique sur toutes les pages) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        <a href="mailto:davidelion1142@gmail.com">davidelion1142@gmail.com</a> · Rosny-sous-Bois
+      </p>
+      <p>© <span id="annee">2026</span> David Elion · BTS SIO option SISR · INSTA Paris</p>
+    </div>
+  </footer>
+
+  <!-- Script commun : thème, menu mobile, année, animations -->
+  <script src="js/main.js"></script>
+</body>
+</html>
