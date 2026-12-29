@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- ==========================================================
+       PORTFOLIO DAVID ELION – BTS SIO SISR
+       Fichier : entreprise.html
+       Rôle : page "Alternance". En attendant une entreprise,
+       elle présente ma recherche. Elle sera transformée en
+       page "Entreprise" quand j'aurai signé un contrat.
+       ========================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Titre et description propres à cette page (référencement) -->
+  <title>Alternance | David Elion – BTS SIO SISR</title>
+  <meta name="description" content="David Elion, étudiant en BTS SIO option SISR à INSTA Paris, recherche une alternance en administration systèmes, réseaux et sécurité.">
+
+  <!-- Chemins relatifs : fonctionnent sur mon PC et sur GitHub Pages -->
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Lien d'évitement : permet aux utilisateurs du clavier d'aller directement au contenu -->
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <!-- ================= EN-TÊTE (identique sur toutes les pages) ================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="David Elion, retour à l'accueil">
+        <span class="logo-mark" aria-hidden="true">DE</span>
+        <span class="logo-texte">David Elion <small>BTS SIO SISR</small></span>
+      </a>
+
+      <div class="header-actions">
+        <!-- Bouton du thème clair / sombre (géré par js/main.js) -->
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activer le thème sombre">🌙</button>
+
+        <!-- Bouton du menu mobile : aria-expanded indique si le menu est ouvert -->
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+          <span class="nav-toggle-barre" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Accueil</a></li>
+          <!-- aria-current="page" : indique la page en cours aux lecteurs d'écran -->
+          <li><a class="nav-link" href="entreprise.html" aria-current="page">Alternance</a></li>
+          <li><a class="nav-link" href="e5.html">E5</a></li>
+          <li><a class="nav-link" href="veille.html">Veille</a></li>
+          <li><a class="nav-link" href="e6.html">E6</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= CONTENU PRINCIPAL ================= -->
+  <main id="contenu">
+
+    <!-- ---------- 1. Accroche de la page ---------- -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <p class="eyebrow">alternance</p>
+          <h1>À la recherche d'une alternance</h1>
+          <p class="hero-sous-titre">
+            Étudiant en BTS SIO option SISR à INSTA Paris (promotion 2026-2028),
+            je recherche une entreprise pour me former à l'administration des
+            systèmes, des réseaux et de la sécurité.
+          </p>
+          <div class="hero-actions">
+            <!-- mailto : ouvre la messagerie avec un objet déjà rempli -->
+            <a class="btn btn-primaire" href="mailto:davidelion1142@gmail.com?subject=Proposition%20d'alternance%20BTS%20SIO%20SISR">Me proposer une alternance</a>
+            <a class="btn btn-secondaire" href="e6.html">Voir mes réalisations</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 2. Ce que je recherche ---------- -->
+    <section class="section" aria-labelledby="titre-recherche">
+      <div class="container">
+        <p class="eyebrow">recherche</p>
+        <h2 id="titre-recherche">Ce que je recherche</h2>
+
+        <!-- <dl> : liste de définitions, adaptée aux paires "intitulé : valeur" -->
+        <div class="card">
+          <dl class="fiche">
+            <dt>Poste visé</dt>
+            <dd>Alternant administrateur systèmes, réseaux et sécurité</dd>
+
+            <dt>Formation</dt>
+            <dd>BTS SIO option SISR – INSTA Paris 5e – 2026-2028</dd>
+
+            <dt>Rythme</dt>
+            <dd>3 jours en entreprise / 2 jours à l'école</dd>
+
+            <dt>Jours à l'école</dt>
+            <dd><span class="a-completer">À compléter</span></dd>
+
+            <dt>Type de contrat</dt>
+            <dd><span class="a-completer">À compléter (apprentissage ou professionnalisation)</span></dd>
+
+            <dt>Disponibilité</dt>
+            <dd><span class="a-completer">À compléter</span></dd>
+
+            <dt>Secteur géographique</dt>
+            <dd>Depuis Rosny-sous-Bois (93) – temps de trajet maximum : <span class="a-completer">À compléter</span></dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 3. Missions souhaitées ---------- -->
+    <section class="section" aria-labelledby="titre-missions">
+      <div class="container">
+        <p class="eyebrow">missions</p>
+        <h2 id="titre-missions">Les missions qui m'intéressent</h2>
+        <p class="section-intro">
+          Ces missions correspondent à mon option SISR et à ce que j'ai commencé
+          à pratiquer en cours. <span class="a-completer">À valider</span>
+        </p>
+
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>Réseau</h3>
+            <ul>
+              <li>Configuration de routeurs et de switchs</li>
+              <li>Services réseau (DHCP, DNS)</li>
+              <li>Dépannage de la connectivité</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Systèmes</h3>
+            <ul>
+              <li>Installation et configuration de postes Windows</li>
+              <li>Administration de serveurs Linux</li>
+              <li>Virtualisation (VMware)</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Sécurité</h3>
+            <ul>
+              <li>Configuration d'un pare-feu (pfSense)</li>
+              <li>Sensibilisation des utilisateurs</li>
+              <li>Suivi des menaces (veille)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 4. Ce que je peux déjà apporter ---------- -->
+    <section class="section" aria-labelledby="titre-apport">
+      <div class="container">
+        <p class="eyebrow">atouts</p>
+        <h2 id="titre-apport">Ce que je peux déjà apporter</h2>
+
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>Des TP réseau concrets</h3>
+            <p>Serveur DHCP avec relais, et redondance de passerelle avec HSRP, réalisés sous Cisco Packet Tracer.</p>
+            <a href="e6.html">Voir mes réalisations →</a>
+          </article>
+
+          <article class="card">
+            <h3>Une veille en cybersécurité</h3>
+            <p>Je suis le sujet des passkeys : peuvent-elles remplacer les mots de passe en entreprise ?</p>
+            <a href="veille.html">Voir ma veille →</a>
+          </article>
+
+          <article class="card">
+            <h3>Des certifications</h3>
+            <p>Cisco « Introduction à la cybersécurité » et « Notions de base sur les réseaux » (2026), certification Pix.</p>
+            <a href="index.html#certifications">Voir mes certifications →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 5. Mon entreprise (sera remplie après signature) ---------- -->
+    <section class="section" aria-labelledby="titre-entreprise">
+      <div class="container">
+        <p class="eyebrow">entreprise</p>
+        <h2 id="titre-entreprise">Mon entreprise d'accueil</h2>
+        <p class="section-intro">
+          Cette partie sera complétée quand j'aurai signé mon contrat d'alternance :
+          activité de l'entreprise, service, organigramme et missions réalisées.
+        </p>
+
+        <div class="card">
+          <dl class="fiche">
+            <dt>Entreprise</dt>
+            <dd><span class="a-completer">À compléter</span></dd>
+            <dt>Secteur d'activité</dt>
+            <dd><span class="a-completer">À compléter</span></dd>
+            <dt>Service</dt>
+            <dd><span class="a-completer">À compléter</span></dd>
+          </dl>
+        </div>
+
+        <!-- Organigramme simplifié : uniquement des fonctions, aucun nom de personne -->
+        <h3>Organigramme (modèle provisoire)</h3>
+        <ol class="organigramme" aria-label="Organigramme simplifié, du haut vers le bas">
+          <li>Direction</li>
+          <li>Service informatique</li>
+          <li>Administrateur systèmes et réseaux (tuteur)</li>
+          <li><strong>Moi : alternant BTS SIO SISR</strong></li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= PIED DE PAGE (identique sur toutes les pages) ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Contact :
+        <a href="mailto:davidelion1142@gmail.com">davidelion1142@gmail.com</a>
+        · Rosny-sous-Bois
+      </p>
+      <!-- L'année est mise à jour automatiquement par js/main.js -->
+      <p>© <span id="annee">2026</span> David Elion – Portfolio BTS SIO SISR</p>
+    </div>
+  </footer>
+
+</body>
+</html>
