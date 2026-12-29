@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- ==========================================================
+       PORTFOLIO DAVID ELION – BTS SIO SISR
+       Fichier : veille.html
+       Rôle : présenter la veille technologique (problématique,
+       méthode, sources, articles datés, constats provisoires)
+       ========================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Titre et description propres à cette page (référencement) -->
+  <title>Veille technologique – Passkeys | David Elion</title>
+  <meta name="description" content="Veille technologique de David Elion, BTS SIO SISR : les passkeys peuvent-elles remplacer les mots de passe en entreprise ?">
+
+  <!-- Chemins relatifs : fonctionnent en local et sur GitHub Pages -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Lien d'évitement : permet aux utilisateurs du clavier d'aller directement au contenu -->
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <!-- ========== EN-TÊTE (identique sur toutes les pages) ========== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="David Elion, retour à l'accueil">
+        <span class="logo-mark" aria-hidden="true">DE</span>
+        <span class="logo-texte">David Elion <small>BTS SIO SISR</small></span>
+      </a>
+
+      <div class="header-actions">
+        <!-- Bouton du thème clair / sombre (géré par js/main.js) -->
+        <button class="theme-toggle" type="button" aria-label="Activer le thème sombre">🌙</button>
+
+        <!-- Bouton du menu mobile : caché si JavaScript est désactivé -->
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+          <span class="nav-toggle-barre"></span>
+        </button>
+      </div>
+
+      <nav class="site-nav" id="menu-principal" aria-label="Menu principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Accueil</a></li>
+          <li><a class="nav-link" href="entreprise.html">Alternance</a></li>
+          <li><a class="nav-link" href="e5.html">E5</a></li>
+          <!-- aria-current indique la page en cours aux lecteurs d'écran -->
+          <li><a class="nav-link" href="veille.html" aria-current="page">Veille</a></li>
+          <li><a class="nav-link" href="e6.html">E6</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== CONTENU PRINCIPAL ========== -->
+  <main id="contenu">
+
+    <!-- ----- 1. Accroche de la page ----- -->
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">veille technologique</span>
+        <h1>Les passkeys peuvent-elles remplacer les mots de passe en entreprise ?</h1>
+        <p class="hero-sous-titre">Cybersécurité · Authentification · Veille commencée en novembre 2026</p>
+      </div>
+    </section>
+
+    <!-- ----- 2. Problématique ----- -->
+    <section class="section" aria-labelledby="titre-problematique">
+      <div class="container">
+        <span class="eyebrow">problématique</span>
+        <h2 id="titre-problematique">Le sujet et la question</h2>
+
+        <div class="card">
+          <h3>Qu'est-ce qu'une passkey ?</h3>
+          <p>
+            Une passkey (clé d'accès) est un identifiant de connexion <strong>sans mot de passe</strong> :
+            une paire de clés cryptographiques dont la clé privée reste sur l'appareil de l'utilisateur.
+            Elle se déverrouille par une empreinte, un visage ou un code PIN. Elle est liée au site
+            ou au service, ce qui la rend <strong>résistante au phishing</strong>.
+          </p>
+        </div>
+
+        <h3>Les sous-questions que je suis</h3>
+        <div class="grid">
+          <article class="card">
+            <h4>Sécurité</h4>
+            <p>Une passkey synchronisée (iCloud, Google…) offre-t-elle un niveau de garantie suffisant ? Quel niveau d'assurance (AAL2, AAL3) est atteignable ?</p>
+          </article>
+          <article class="card">
+            <h4>Procédures de secours</h4>
+            <p>Que se passe-t-il en cas de perte d'appareil ? Les méthodes de récupération réintroduisent-elles une faiblesse ?</p>
+          </article>
+          <article class="card">
+            <h4>Déploiement</h4>
+            <p>Quelles solutions (Microsoft Entra ID, clés FIDO2, gestionnaires) et quels prérequis pour un parc d'entreprise ?</p>
+          </article>
+          <article class="card">
+            <h4>Menaces</h4>
+            <p>Quelles attaques ciblent les passkeys (par exemple « Passkeys Pwned ») et sont-elles réalistes ?</p>
+          </article>
+          <article class="card">
+            <h4>Cadre officiel</h4>
+            <p>Que recommandent l'ANSSI, le NIST et le CCCS, et ces positions évoluent-elles ?</p>
+          </article>
+        </div>
+
+        <p><strong>Mots-clés de veille :</strong> passkeys · clés d'accès · FIDO2 · WebAuthn · passwordless · authentification résistante au phishing · AAL2 / AAL3 · passkeys synchronisées · Entra ID</p>
+      </div>
+    </section>
+
+    <!-- ----- 3. Méthode ----- -->
+    <section class="section" aria-labelledby="titre-methode">
+      <div class="container">
+        <span class="eyebrow">méthode</span>
+        <h2 id="titre-methode">Ma méthode (15 à 20 minutes par jour)</h2>
+
+        <!-- Liste ordonnée : les étapes se suivent dans cet ordre -->
+        <ol>
+          <li><strong>Survoler les titres</strong> sans tout ouvrir, en me demandant : « Est-ce que ça me concerne ou peut m'être utile ? »</li>
+          <li><strong>Classer chaque article en 3 catégories :</strong>
+            <ul>
+              <li><strong>À traiter vite :</strong> faille grave touchant un logiciel utilisé, arnaque en cours. Lu tout de suite et noté dans la fiche (importance « Haute »).</li>
+              <li><strong>À garder :</strong> intéressant mais pas urgent. Mis en « Save for later » dans Feedly, puis lu dans un créneau dédié.</li>
+              <li><strong>À ignorer :</strong> hors sujet, redondant ou trop technique. Marqué comme lu.</li>
+            </ul>
+          </li>
+          <li><strong>Vérifier la fiabilité :</strong> qui l'a écrit, à quelle date, et si une autre source dit la même chose (croisement des sources).</li>
+          <li><strong>Noter dans la fiche</strong> seulement ce qui compte : date, source, sujet, résumé en 2 lignes, action éventuelle.</li>
+          <li><strong>Faire un bilan hebdomadaire (10 minutes) :</strong> relire la fiche, repérer les tendances et supprimer les sources qui n'apportent rien.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ----- 4. Outils et sources ----- -->
+    <section class="section" aria-labelledby="titre-sources">
+      <div class="container">
+        <span class="eyebrow">outils et sources</span>
+        <h2 id="titre-sources">Mes outils et mes sources</h2>
+
+        <div class="card">
+          <h3>Outils</h3>
+          <ul>
+            <li><strong>Feedly</strong> : agrégateur de flux RSS, avec la fonction « Save for later »</li>
+            <li><span class="a-completer">À compléter : autre outil utilisé (Google Alertes, Inoreader…) ?</span></li>
+          </ul>
+        </div>
+
+        <p>Une information importante doit être recoupée avec au moins une autre source.</p>
+
+        <!-- Conteneur qui permet au tableau de défiler horizontalement sur mobile -->
+        <div class="tableau-wrap">
+          <table>
+            <caption class="sr-only">Sources surveillées, avec leur nature et leur niveau de fiabilité</caption>
+            <thead>
+              <tr>
+                <th scope="col">Source</th>
+                <th scope="col">Nature</th>
+                <th scope="col">Ce que j'y suis</th>
+                <th scope="col">Fiabilité</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://www.cyber.gc.ca" target="_blank" rel="noopener">Centre canadien pour la cybersécurité (CCCS)</a></th>
+                <td>Autorité publique</td>
+                <td>Guide ITSAP.30.033 d'avril 2026 : risques des passkeys synchronisées, méthodes de secours qui affaiblissent la sécurité.</td>
+                <td>Élevée</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.nist.gov" target="_blank" rel="noopener">NIST SP 800-63B, révision 4</a></th>
+                <td>Norme / référentiel</td>
+                <td>Annexe « Syncable Authenticators » : les passkeys synchronisées vont jusqu'au niveau AAL2, pas AAL3.</td>
+                <td>Élevée</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://cyber.gouv.fr" target="_blank" rel="noopener">ANSSI</a></th>
+                <td>Autorité publique (France)</td>
+                <td>Recommandations de 2021 sur l'authentification multifacteur et les mots de passe. Elles ne traitent pas des passkeys.</td>
+                <td>Élevée (ancienne)</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://learn.microsoft.com" target="_blank" rel="noopener">Microsoft Learn</a></th>
+                <td>Documentation éditeur</td>
+                <td>Passkeys (FIDO2) dans Microsoft Entra ID : liées à l'appareil ou synchronisées, options de l'administrateur.</td>
+                <td>Bonne (éditeur)</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://fidoalliance.org" target="_blank" rel="noopener">FIDO Alliance</a></th>
+                <td>Consortium</td>
+                <td>Annonces sur l'adoption et l'évolution des passkeys.</td>
+                <td>Bonne (promeut le standard)</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.it-connect.fr" target="_blank" rel="noopener">IT-Connect</a></th>
+                <td>Média spécialisé</td>
+                <td>Actualité vulgarisée, par exemple sur l'attaque « Passkeys Pwned ».</td>
+                <td>Moyenne : à recouper</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----- 5. Articles datés (fiche de veille) ----- -->
+    <section class="section" aria-labelledby="titre-articles">
+      <div class="container">
+        <span class="eyebrow">articles</span>
+        <h2 id="titre-articles">Fiche de veille : articles datés</h2>
+        <p class="section-intro">Pour chaque article : la date, la source, un résumé, l'action à mener et mon avis.</p>
+
+        <div class="grid">
+          <!-- Article 1 -->
+          <article class="card">
+            <!-- <time> donne au navigateur une date lisible par une machine -->
+            <p><time datetime="2026-04">Avril 2026</time> · CCCS (guide ITSAP.30.033) · Importance : <strong>Haute</strong></p>
+            <h3>Sécurité des passkeys synchronisées</h3>
+            <p><strong>Résumé :</strong> les méthodes de secours (récupération de compte) peuvent affaiblir la sécurité apportée par les passkeys. Le guide liste les menaces à surveiller.</p>
+            <p><strong>Action :</strong> lire le guide en entier et lister les procédures de secours à vérifier.</p>
+            <p><strong>Mon avis :</strong> <span class="a-completer">À compléter</span></p>
+          </article>
+
+          <!-- Article 2 -->
+          <article class="card">
+            <p><span class="a-completer">Date de publication à compléter</span> · NIST SP 800-63B rév. 4 · Importance : <strong>Haute</strong></p>
+            <h3>Niveaux d'assurance des passkeys</h3>
+            <p><strong>Résumé :</strong> les passkeys synchronisées peuvent servir jusqu'au niveau AAL2, mais pas AAL3, car la synchronisation rend la clé exportable.</p>
+            <p><strong>Action :</strong> pour les comptes très sensibles, étudier des clés liées à l'appareil (clés FIDO2).</p>
+            <p><strong>Mon avis :</strong> <span class="a-completer">À compléter</span></p>
+          </article>
+
+          <!-- Article 3 -->
+          <article class="card">
+            <p><time datetime="2025-08-29">29 août 2025</time> · IT-Connect · Importance : <strong>Moyenne</strong></p>
+            <h3>L'attaque « Passkeys Pwned »</h3>
+            <p><strong>Résumé :</strong> l'auteur de l'article juge cette attaque discutable. La portée réelle de la faille reste à vérifier.</p>
+            <p><strong>Action :</strong> recouper avec une deuxième source avant de conclure.</p>
+            <p><strong>Mon avis :</strong> <span class="a-completer">À compléter</span></p>
+          </article>
+        </div>
+
+        <p><span class="a-completer">À compléter : ajouter de nouveaux articles récents au fil de la veille</span></p>
+      </div>
+    </section>
+
+    <!-- ----- 6. Premiers constats ----- -->
+    <section class="section" aria-labelledby="titre-constats">
+      <div class="container">
+        <span class="eyebrow">conclusion provisoire</span>
+        <h2 id="titre-constats">Mes premiers constats</h2>
+        <p class="section-intro">Hypothèse de travail, à confirmer au fil de la veille.</p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Remplacement partiel, pas total</h3>
+            <p>Les passkeys résistent au phishing et suffisent jusqu'à AAL2 lorsqu'elles sont synchronisées. L'AAL3 suppose des clés non exportables, liées à l'appareil.</p>
+          </div>
+          <div class="card">
+            <h3>Le maillon faible : la récupération</h3>
+            <p>Des procédures de secours peu sûres peuvent annuler le bénéfice de la passkey (alerte du CCCS).</p>
+          </div>
+          <div class="card">
+            <h3>Confort ou maîtrise</h3>
+            <p>Passkeys synchronisées : simples à déployer. Passkeys liées à l'appareil : contrôle accru, mais gestion du parc plus lourde.</p>
+          </div>
+          <div class="card">
+            <h3>Point à combler</h3>
+            <p>La position récente de l'ANSSI, puisque son guide de 2021 ne traite pas des passkeys.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== PIED DE PAGE (identique sur toutes les pages) ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        <!-- L'année est mise à jour automatiquement par js/main.js -->
+        © <span id="annee">2026</span> David Elion · BTS SIO option SISR · INSTA Paris
+      </p>
+      <p>
+        Contact : <a href="mailto:davidelion1142@gmail.com">davidelion1142@gmail.com</a> · Rosny-sous-Bois
+      </p>
+    </div>
+  </footer>
+
+  <!-- Script en fin de page : le HTML est chargé avant le JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>
