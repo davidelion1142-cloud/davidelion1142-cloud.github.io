@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- =============================================================
+       Fichier : documents/cv.html
+       Version web du CV de David Elion, SANS numéro de téléphone.
+       Ouvrir cette page en ligne, puis Ctrl + P > Enregistrer au format PDF.
+       ============================================================= -->
+  <title>CV – David Elion – BTS SIO SISR</title>
+  <meta name="description" content="CV de David Elion, étudiant en BTS SIO option SISR à INSTA Paris, à la recherche d'une alternance.">
+  <meta name="robots" content="noindex">
+  <style>
+    /* ---------- Variables (mêmes couleurs que le CV d'origine) ---------- */
+    :root {
+      --marine: #0B2A66;
+      --gris-fond: #EEF0F5;
+      --texte: #1A2233;
+      --texte-doux: #4B5568;
+      --lien: #1D4ED8;
+      --police: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    /* ---------- Réglages d'impression ---------- */
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--police);
+      color: var(--texte);
+      background: #d9dce3;
+      font-size: 10pt;
+      line-height: 1.4;
+      /* Force l'impression des couleurs de fond (bandeaux bleus) */
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Barre d'outils visible à l'écran seulement */
+    .outils {
+      max-width: 210mm;
+      margin: 1rem auto;
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+    .outils button {
+      font: inherit;
+      font-weight: 600;
+      padding: 0.6rem 1.1rem;
+      border: 0;
+      border-radius: 6px;
+      background: var(--marine);
+      color: #fff;
+      cursor: pointer;
+    }
+    .outils button:focus-visible { outline: 3px solid #0E7490; outline-offset: 3px; }
+
+    /* ---------- Feuille A4 ---------- */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 2rem;
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* En-tête bleu marine */
+    .entete {
+      background: var(--marine);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 9mm;
+      padding: 8mm 12mm;
+    }
+    .initiales {
+      flex: 0 0 30mm;
+      height: 30mm;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      display: grid;
+      place-items: center;
+      font-size: 22pt;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .entete h1 { margin: 0; font-size: 26pt; letter-spacing: 1px; }
+    .entete .titre { margin: 1mm 0; font-size: 12pt; font-weight: 600; }
+    .entete .sous-titre { margin: 0; font-size: 10pt; opacity: 0.9; }
+
+    /* Ligne de contact (sans téléphone) */
+    .contact {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2mm 6mm;
+      padding: 3mm 12mm;
+      font-size: 9.5pt;
+      border-bottom: 1px solid #dde1ea;
+    }
+    .contact a { color: var(--lien); text-decoration: none; }
+
+    /* Deux colonnes */
+    .corps { display: grid; grid-template-columns: 68mm 1fr; flex: 1; }
+    .gauche { background: var(--gris-fond); padding: 6mm 7mm; }
+    .droite { padding: 6mm 10mm 6mm 8mm; }
+
+    /* Titres de rubrique en bandeau */
+    h2 {
+      background: var(--marine);
+      color: #fff;
+      text-align: center;
+      font-size: 10.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 0 0 3mm;
+      padding: 1.6mm 2mm;
+    }
+    section + section { margin-top: 5mm; }
+    h3 { margin: 0; font-size: 10.5pt; color: var(--texte); }
+    h4 { margin: 2.5mm 0 1mm; font-size: 10pt; color: var(--marine); }
+    p { margin: 0 0 2mm; }
+    .meta { color: var(--texte-doux); font-size: 9pt; margin-bottom: 1.5mm; }
+    ul { margin: 0 0 1mm; padding-left: 4.5mm; }
+    li { margin-bottom: 0.8mm; }
+    .bloc + .bloc { margin-top: 3mm; }
+
+    .pied { background: var(--marine); height: 4mm; }
+
+    /* ---------- À l'impression : uniquement la feuille ---------- */
+    @media print {
+      body { background: #fff; }
+      .outils { display: none; }
+      .page { margin: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barre d'outils (cachée à l'impression) -->
+  <div class="outils">
+    <button type="button" onclick="if (!window.__cfRLUnblockHandlers) return false; window.print()" data-cf-modified-4585ad755b7091a24915bffa-="">Enregistrer en PDF</button>
+    <span>Destination « Enregistrer au format PDF », marges « Aucune », cocher « Graphiques d'arrière-plan ».</span>
+  </div>
+
+  <main class="page">
+
+    <!-- En-tête -->
+    <header class="entete">
+      <div class="initiales" aria-hidden="true">DE</div>
+      <div>
+        <h1>DAVID ELION</h1>
+        <p class="titre">Étudiant en BTS SIO option SISR, à la recherche d'une alternance</p>
+        <p class="sous-titre">Rythme 3 jours entreprise / 2 jours école · Formation niveau Bac+2</p>
+      </div>
+    </header>
+
+    <!-- Contact : pas de numéro de téléphone sur la version web -->
+    <div class="contact">
+      <span>Rosny-sous-Bois</span>
+      <a href="/cdn-cgi/l/email-protection#7d191c0b141918111412134c4c494f3d1a101c1411531e1210"><span class="__cf_email__" data-cfemail="4e2a2f38272a2b222721207f7f7a7c0e29232f2722602d2123">[email&#160;protected]</span></a>
+      <a href="https://davidelion1142-cloud.github.io">davidelion1142-cloud.github.io</a>
+    </div>
+
+    <div class="corps">
+
+      <!-- ===== Colonne gauche ===== -->
+      <aside class="gauche">
+        <section>
+          <h2>Diplômes</h2>
+          <div class="bloc">
+            <h3>BTS Services Informatiques aux Organisations, option SISR</h3>
+            <p class="meta">INSTA Paris 5e · 2026-2028 (en cours)</p>
+          </div>
+          <div class="bloc">
+            <h3>Baccalauréat général</h3>
+            <p class="meta">Lycée Charles de Gaulle, Rosny-sous-Bois · 2023-2026, obtenu en 2026<br>
+            Spécialités : Mathématiques et Physique-Chimie</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Certifications</h2>
+          <ul>
+            <li>Cisco : Introduction à la cybersécurité (2026)</li>
+            <li>Cisco : Notions de base sur les réseaux (2026)</li>
+            <li>Certification Pix (2022-2023)</li>
+          </ul>
+          <h4>Autres</h4>
+          <ul>
+            <li>ASSR</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Atouts</h2>
+          <ul>
+            <li>Rigoureux et sérieux</li>
+            <li>Réactif et curieux</li>
+            <li>Persévérant et motivé</li>
+            <li>Esprit d'équipe et d'analyse</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Langues</h2>
+          <ul>
+            <li>Français : natif</li>
+            <li>Anglais : niveau B1</li>
+            <li>Espagnol : niveau B1</li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- ===== Colonne droite ===== -->
+      <div class="droite">
+        <section>
+          <h2>Profil</h2>
+          <p>Étudiant en BTS Services Informatiques aux Organisations, option SISR, à la recherche d'une alternance dans le domaine de l'informatique. Intéressé par les réseaux et télécommunications, la cybersécurité, le développement et l'intelligence artificielle.</p>
+          <p>Après l'obtention de mon BTS SIO, je souhaite poursuivre mes études en licence professionnelle ou en licence informatique, puis en master informatique.</p>
+        </section>
+
+        <section>
+          <h2>Projet professionnel</h2>
+          <ul>
+            <li><strong>Projet personnel :</strong> découverte des principales menaces informatiques.</li>
+            <li><strong>Projet scolaire :</strong> travail en équipe et gestion de projet.</li>
+            <li><strong>Projet sportif :</strong> discipline, régularité et atteinte d'objectifs.</li>
+            <li><strong>Apprentissage personnel :</strong> langues, programmation, logiciels et certifications.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Réalisations (TP de BTS)</h2>
+          <div class="bloc">
+            <h3>Serveur DHCP et relais DHCP</h3>
+            <p class="meta">Cisco Packet Tracer · novembre 2026</p>
+            <p>Attribution automatique des adresses IP sur deux réseaux avec un seul serveur DHCP, grâce à un relais sur le routeur (ip helper-address).</p>
+          </div>
+          <div class="bloc">
+            <h3>Redondance de passerelle avec HSRP</h3>
+            <p class="meta">Cisco Packet Tracer · novembre 2026</p>
+            <p>Deux routeurs partagent une adresse IP virtuelle : en cas de panne, le routeur en veille prend le relais automatiquement.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Expérience professionnelle</h2>
+          <div class="bloc">
+            <h3>KRYS — Stagiaire</h3>
+            <p class="meta">Stage d'un mois · classe de seconde</p>
+            <ul>
+              <li>Découverte du fonctionnement et de l'organisation d'une entreprise.</li>
+              <li>Observation et participation aux activités quotidiennes.</li>
+              <li>Développement du sens du contact, de l'écoute et du travail en équipe.</li>
+              <li>Mise en pratique de la ponctualité et de la réactivité.</li>
+              <li>Apprentissage de logiciels.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Compétences / Centres d'intérêt</h2>
+          <h4>Compétences</h4>
+          <ul>
+            <li>Utilisation de Windows ; installation et configuration de logiciels.</li>
+            <li>Word, Excel et PowerPoint ; résolution de problèmes informatiques simples.</li>
+            <li>Notions : Python, Linux, VMware, Cisco Packet Tracer, pfSense.</li>
+          </ul>
+          <h4>Centres d'intérêt</h4>
+          <ul>
+            <li><strong>Lecture :</strong> romans, mangas, actualités.</li>
+            <li><strong>Sport :</strong> football, musculation, course.</li>
+            <li><strong>Informatique :</strong> nouvelles technologies.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <div class="pied" aria-hidden="true"></div>
+  </main>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="4585ad755b7091a24915bffa-|49" defer></script></body>
+</html>
