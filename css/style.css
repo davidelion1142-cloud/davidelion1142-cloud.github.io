@@ -792,6 +792,28 @@ figcaption {
 }
 
 /* Ordinateur (1024 px et plus) */
+/* ---------- 19. Correctif : bouton de thème à droite ---------- */
+/* Sur mobile : le bouton est poussé à droite, le menu passe en dessous */
+.header-actions {
+  margin-left: auto;
+}
+.site-nav {
+  order: 4;
+}
+
+/* Sur tablette et ordinateur : logo à gauche, puis menu, puis bouton */
+@media (min-width: 768px) {
+  .site-nav {
+    order: 2;
+    width: auto;
+    margin-left: auto;   /* pousse le menu vers la droite */
+  }
+  .header-actions {
+    order: 3;            /* place le bouton après le menu */
+    margin-left: 0.75rem;
+  }
+}
+
 @media (min-width: 1024px) {
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
   .section { padding: 4rem 0; }
