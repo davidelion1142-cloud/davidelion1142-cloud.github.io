@@ -818,3 +818,28 @@ figcaption {
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
   .section { padding: 4rem 0; }
 }
+/* ---------- 21. Finitions esthétiques ---------- */
+
+/* Curseur de terminal après les petits libellés « // ... » */
+.eyebrow::after {
+  content: "_";
+  margin-left: 2px;
+  animation: curseur 1s steps(1) infinite;
+}
+@keyframes curseur {
+  50% { opacity: 0; }
+}
+
+/* Chiffres clés façon tableau de bord */
+.stat {
+  border-top: 3px solid var(--couleur-accent);
+  text-align: left;
+}
+.stat-nombre {
+  font-size: 2.2rem;
+}
+
+/* Accessibilité : pas de clignotement si l'utilisateur réduit les animations */
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow::after { animation: none; }
+}
