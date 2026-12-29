@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- ============================================================
+       PORTFOLIO DAVID ELION – BTS SIO SISR
+       Fichier : e6.html
+       Rôle : présenter en détail les réalisations professionnelles
+              (épreuve E6) : contexte, besoin, solution, tests,
+              difficultés, preuves et documentation.
+       ============================================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Titre et description propres à cette page (référencement) -->
+  <title>E6 – Réalisations détaillées | David Elion, BTS SIO SISR</title>
+  <meta name="description" content="Réalisations professionnelles détaillées de David Elion, étudiant en BTS SIO option SISR : serveur et relais DHCP, redondance de passerelle HSRP sous Cisco Packet Tracer.">
+
+  <!-- Feuille de style commune à tout le site (chemin relatif) -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Script commun : thème, menu mobile, année, animations.
+       "defer" = le script s'exécute une fois le HTML chargé -->
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <!-- Lien d'évitement : premier élément atteint avec la touche Tab -->
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <!-- ======================= EN-TÊTE ======================= -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <!-- Logo : ramène à l'accueil -->
+      <a class="logo" href="index.html" aria-label="David Elion, retour à l'accueil">
+        <span class="logo-mark" aria-hidden="true">DE</span>
+        <span class="logo-texte">
+          David Elion
+          <small>BTS SIO · SISR</small>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <!-- Bouton du thème clair / sombre -->
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activer le thème sombre">🌙</button>
+
+        <!-- Bouton du menu mobile (3 barres) -->
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+          <span class="nav-toggle-barre" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- Menu principal -->
+      <nav class="site-nav" id="site-nav" aria-label="Menu principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Accueil</a></li>
+          <li><a class="nav-link" href="entreprise.html">Alternance</a></li>
+          <li><a class="nav-link" href="e5.html">E5</a></li>
+          <li><a class="nav-link" href="veille.html">Veille</a></li>
+          <!-- aria-current indique la page actuelle aux lecteurs d'écran -->
+          <li><a class="nav-link" href="e6.html" aria-current="page">E6</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================= CONTENU ======================= -->
+  <main id="contenu">
+
+    <!-- ---------- Introduction ---------- -->
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">e6</span>
+        <h1>Réalisations professionnelles détaillées</h1>
+        <p class="section-intro">
+          Cette page présente mes réalisations en infrastructure réseau.
+          Elles ont été faites en<strong>TP de cours</strong>, dans un
+          environnement simulé sous <strong>Cisco Packet Tracer</strong>.
+          Les adresses IP affichées appartiennent à des maquettes fictives.
+        </p>
+
+        <!-- Sommaire : liens internes vers chaque projet -->
+        <nav aria-label="Sommaire des réalisations">
+          <ul>
+            <li><a href="#dhcp">Réalisation 1 – Serveur DHCP et relais DHCP</a></li>
+            <li><a href="#hsrp">Réalisation 2 – Redondance de passerelle avec HSRP</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         RÉALISATION 1 : DHCP ET RELAIS DHCP
+         ===================================================== -->
+    <section class="section" id="dhcp" aria-labelledby="titre-dhcp">
+      <div class="container">
+        <span class="eyebrow">réalisation 1</span>
+        <h2 id="titre-dhcp">Serveur DHCP et relais DHCP</h2>
+
+        <!-- Fiche d'identité du projet : liste de définitions -->
+        <div class="card">
+          <dl>
+            <dt>Date</dt>
+            <dd><time datetime="2026-11-02">Lundi 2 novembre 2026</time></dd>
+
+            <dt>Cadre</dt>
+            <dd>TP de cours, BTS SIO SISR, INSTA Paris</dd>
+
+            <dt>Durée</dt>
+            <dd><span class="a-completer">À compléter</span></dd>
+
+            <dt>Travail</dt>
+            <dd><span class="a-completer">À compléter (seul ou en binôme)</span></dd>
+
+            <dt>Outils</dt>
+            <dd>Cisco Packet Tracer, routeur Cisco 1841, switchs, Server-PT, PC-PT, protocole DHCP, relais DHCP (<code>ip helper-address</code>)</dd>
+          </dl>
+        </div>
+
+        <!-- Contexte et besoin -->
+        <h3>Contexte</h3>
+        <p>
+          Dans une entreprise fictive, deux réseaux locaux sont reliés par un
+          routeur. Un seul serveur DHCP existe, placé dans le réseau
+          <code>192.168.1.0/24</code>. Les postes de l'autre réseau
+          (<code>10.0.0.0/8</code>) n'ont aucun serveur DHCP à portée.
+        </p>
+
+        <h3>Besoin</h3>
+        <p>
+          Attribuer automatiquement les adresses IP aux postes des
+          <strong>deux réseaux</strong> avec <strong>un seul serveur DHCP</strong>,
+          sans configurer chaque poste à la main.
+        </p>
+        <ul>
+          <li><strong>Contraintes :</strong> un seul serveur DHCP, deux réseaux séparés par un routeur, pas de VLAN.</li>
+          <li><strong>Critères de réussite :</strong> chaque poste reçoit une adresse de la bonne plage (adresse, masque, passerelle, DNS), et un ping vers le serveur depuis le réseau <code>10.0.0.0/8</code> aboutit à 0 % de perte.</li>
+        </ul>
+
+        <!-- Solution et choix technique -->
+        <h3>Solution et choix technique</h3>
+        <p>
+          Le serveur DHCP distribue deux plages d'adresses. Le routeur
+          transmet les demandes du réseau <code>10.0.0.0/8</code> au serveur
+          grâce à la commande <code>ip helper-address</code>.
+        </p>
+        <p>
+          <strong>Pourquoi un relais plutôt qu'un second serveur ?</strong>
+          Un seul serveur à administrer pour les deux réseaux : moins de
+          maintenance et une configuration centralisée.
+        </p>
+
+        <h3>Étapes clés</h3>
+        <ol>
+          <li>Relier les appareils : Server0 et PC0 sur Switch0, PC1 sur Switch1, le routeur entre les deux switchs.</li>
+          <li>Configurer le serveur : adresse statique <code>192.168.1.2/24</code>, passerelle <code>192.168.1.1</code>, service DHCP activé avec deux pools.</li>
+          <li>Configurer le routeur : une adresse et un relais DHCP sur les interfaces.</li>
+          <li>Activer le DHCP sur les postes, en commençant par celui du côté du serveur.</li>
+          <li>Tester avec un ping vers le serveur.</li>
+        </ol>
+
+        <!-- Tableau des pools : en-têtes avec scope pour l'accessibilité -->
+        <h3>Les deux pools du serveur DHCP</h3>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Configuration des deux pools DHCP</caption>
+            <thead>
+              <tr>
+                <th scope="col">Pool</th>
+                <th scope="col">Passerelle</th>
+                <th scope="col">DNS</th>
+                <th scope="col">Première adresse</th>
+                <th scope="col">Masque</th>
+                <th scope="col">Utilisateurs max</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">serverPool</th>
+                <td>192.168.1.1</td>
+                <td>192.168.1.10</td>
+                <td>192.168.1.0</td>
+                <td>255.255.255.0</td>
+                <td>50</td>
+              </tr>
+              <tr>
+                <th scope="row">serverPool2</th>
+                <td>10.10.0.1</td>
+                <td>192.168.1.10</td>
+                <td>10.10.0.11</td>
+                <td>255.0.0.0</td>
+                <td>50</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Configuration du routeur : bloc de code -->
+        <h3>Configuration du routeur</h3>
+        <pre><code>int f 0/0
+ip ad 192.168.1.1 255.255.255.0
+ip helper-address 192.168.1.2
+no sh
+exit
+
+int f 0/1
+ip ad 10.10.0.1 255.0.0.0
+ip helper-address 192.168.1.2
+no sh
+exit</code></pre>
+
+        <!-- Tests et résultat -->
+        <h3>Tests et résultat</h3>
+        <ul>
+          <li>Un poste du réseau <code>10.0.0.0/8</code> reçoit <code>10.10.0.31</code>, masque <code>255.0.0.0</code>, passerelle <code>10.10.0.1</code> et DNS <code>192.168.1.10</code>.</li>
+          <li>Un poste du réseau <code>192.168.1.0/24</code> reçoit le masque <code>255.255.255.0</code>, la passerelle <code>192.168.1.1</code> et le même DNS.</li>
+          <li>Le ping vers <code>192.168.1.2</code> depuis le réseau <code>10.0.0.0/8</code> : 4 paquets envoyés, 4 reçus (0 % de perte), TTL de 127, signe qu'un routeur a été traversé.</li>
+        </ul>
+
+        <!-- Difficulté : à compléter par David -->
+        <h3>Difficulté rencontrée et solution</h3>
+        <p>
+          <strong>Problème :</strong> difficultés pour faire communiquer les PC
+          entre eux et réussir à les pinger correctement.
+        </p>
+        <p>
+          <strong>Cause trouvée et solution :</strong>
+          <span class="a-completer">À compléter (quelle commande ou quel test a permis de trouver l'erreur, et comment je l'ai corrigée)</span>
+        </p>
+
+        <!-- Améliorations : montre le recul critique -->
+        <h3>Améliorations identifiées</h3>
+        <ul>
+          <li>Faire commencer la plage <code>serverPool</code> après les adresses fixes (par exemple <code>192.168.1.11</code>) : <code>192.168.1.0</code> est l'adresse du réseau et ne peut pas être attribuée.</li>
+          <li>Retirer le relais sur <code>f0/0</code> : le serveur est déjà dans ce réseau et reçoit directement les demandes.</li>
+          <li>Vérifier que le serveur DNS <code>192.168.1.10</code> existe bien dans la maquette.</li>
+        </ul>
+
+        <!-- Compétences couvertes -->
+        <h3>Compétences du référentiel couvertes</h3>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Compétences couvertes par la réalisation DHCP</caption>
+            <thead>
+              <tr>
+                <th scope="col">Compétence (SISR)</th>
+                <th scope="col">Pourquoi cette réalisation la couvre</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Concevoir une solution d'infrastructure réseau</th>
+                <td>J'ai défini l'architecture (deux réseaux, un serveur DHCP unique, un relais sur le routeur).</td>
+              </tr>
+              <tr>
+                <th scope="row">Installer, tester et déployer une solution d'infrastructure réseau</th>
+                <td>J'ai configuré le serveur DHCP et le routeur en relais DHCP.</td>
+              </tr>
+              <tr>
+                <th scope="row">Exploiter, dépanner et superviser une solution d'infrastructure réseau</th>
+                <td>J'ai validé le fonctionnement par des tests (adresses reçues, ping à travers le routeur).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Preuves : emplacements en attendant les captures -->
+        <h3>Preuves</h3>
+        <div class="grid">
+          <figure class="card">
+            <p class="a-completer">Capture à ajouter : dhcp-01-topologie.png</p>
+            <figcaption>Schéma du réseau sous Packet Tracer</figcaption>
+          </figure>
+          <figure class="card">
+            <p class="a-completer">Capture à ajouter : dhcp-03-pools.png</p>
+            <figcaption>Les deux pools DHCP du serveur</figcaption>
+          </figure>
+          <figure class="card">
+            <p class="a-completer">Capture à ajouter : dhcp-07-pc1-ip.png</p>
+            <figcaption>Adresse reçue par PC1 (ipconfig /all)</figcaption>
+          </figure>
+          <figure class="card">
+            <p class="a-completer">Capture à ajouter : dhcp-08-ping.png</p>
+            <figcaption>Ping vers le serveur : 0 % de perte, TTL 127</figcaption>
+          </figure>
+        </div>
+
+        <h3>Documentation</h3>
+        <p><span class="a-completer">À compléter : compte rendu PDF du TP DHCP (documents/tp-dhcp.pdf)</span></p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         RÉALISATION 2 : HSRP
+         ===================================================== -->
+    <section class="section" id="hsrp" aria-labelledby="titre-hsrp">
+      <div class="container">
+        <span class="eyebrow">réalisation 2</span>
+        <h2 id="titre-hsrp">Redondance de passerelle avec HSRP</h2>
+
+        <div class="card">
+          <dl>
+            <dt>Date</dt>
+            <dd><time datetime="2026-11-02">Lundi 2 novembre 2026</time></dd>
+
+            <dt>Cadre</dt>
+            <dd>TP de cours, BTS SIO SISR, INSTA Paris</dd>
+
+            <dt>Durée</dt>
+            <dd><span class="a-completer">À compléter</span></dd>
+
+            <dt>Travail</dt>
+            <dd><span class="a-completer">À compléter (seul ou en binôme)</span></dd>
+
+            <dt>Outils</dt>
+            <dd>Cisco Packet Tracer,2 routeurs Cisco 1841, 2 switchs 2960, Server-PT, PC-PT, protocoles HSRP et RIP v2</dd>
+          </dl>
+        </div>
+
+        <h3>Contexte</h3>
+        <p>
+          Deux réseaux locaux : <code>192.168.1.0/24</code> pour les postes
+          (PC0, PC1) et <code>192.168.2.0/24</code> pour le serveur (Server0).
+          Avec un seul routeur, une panne coupe tout accès au serveur.
+        </p>
+
+        <h3>Besoin</h3>
+        <p>
+          Assurer la <strong>continuité de service</strong> de la passerelle
+          par défaut : si un routeur tombe en panne, les postes doivent
+          continuer à joindre le serveur sans intervention.
+        </p>
+
+        <h3>Solution</h3>
+        <p>
+          Deux routeurs partagent une <strong>adresse IP virtuelle</strong>
+          sur chaque réseau. Un routeur est <strong>actif</strong> et
+          achemine le trafic, l'autre reste en <strong>veille</strong>
+          (standby) et prend le relais automatiquement en cas de panne.
+          Les postes utilisent toujours l'IP virtuelle comme passerelle,
+          jamais l'adresse réelle d'un routeur.
+        </p>
+
+        <!-- Plan d'adressage -->
+        <h3>Plan d'adressage</h3>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Plan d'adressage du TP HSRP</caption>
+            <thead>
+              <tr>
+                <th scope="col">Équipement</th>
+                <th scope="col">Interface</th>
+                <th scope="col">Adresse IP</th>
+                <th scope="col">Passerelle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Router1</th><td>Fa0/0</td><td>192.168.1.254/24</td><td>—</td></tr>
+              <tr><th scope="row">Router1</th><td>Fa0/1</td><td>192.168.2.254/24</td><td>—</td></tr>
+              <tr><th scope="row">Router0</th><td>Fa0/0</td><td>192.168.1.253/24</td><td>—</td></tr>
+              <tr><th scope="row">Router0</th><td>Fa0/1</td><td>192.168.2.253/24</td><td>—</td></tr>
+              <tr><th scope="row">IP virtuelle – groupe 1</th><td>LAN 192.168.1.0/24</td><td>192.168.1.1/24</td><td>—</td></tr>
+              <tr><th scope="row">IP virtuelle – groupe 2</th><td>LAN 192.168.2.0/24</td><td>192.168.2.1/24</td><td>—</td></tr>
+              <tr><th scope="row">PC0 / PC1</th><td>Fa0</td><td><span class="a-completer">À compléter (DHCP ou statique ?)</span></td><td>192.168.1.1</td></tr>
+              <tr><th scope="row">Server0</th><td>Fa0</td><td>192.168.2.10/24</td><td>192.168.2.1</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Configuration : les deux routeurs ont la même logique -->
+        <h3>Configuration de Router1</h3>
+        <pre><code>interface fa0/0
+ ip address 192.168.1.254 255.255.255.0
+ standby 1 ip 192.168.1.1
+ no shutdown
+!
+interface fa0/1
+ ip address 192.168.2.254 255.255.255.0
+ standby 2 ip 192.168.2.1
+ no shutdown
+!
+router rip
+ version 2
+ network 192.168.1.0
+ network 192.168.2.0</code></pre>
+
+        <h3>Configuration de Router0</h3>
+        <pre><code>interface fa0/0
+ ip address 192.168.1.253 255.255.255.0
+ standby 1 ip 192.168.1.1
+ no shutdown
+!
+interface fa0/1
+ ip address 192.168.2.253 255.255.255.0
+ standby 2 ip 192.168.2.1
+ no shutdown
+!
+router rip
+ version 2
+ network 192.168.1.0
+ network 192.168.2.0</code></pre>
+
+        <!-- Tests -->
+        <h3>Tests et résultat</h3>
+        <ul>
+          <li><code>show standby brief</code> sur chaque routeur : un routeur en état <strong>Active</strong>, l'autre en <strong>Standby</strong>, pour chaque groupe.</li>
+          <li>Depuis PC0 : <code>ping 192.168.1.1</code> et <code>ping 192.168.2.10</code>.</li>
+          <li><strong>Test de basculement :</strong> ping continu (<code>ping -t 192.168.2.10</code>) depuis PC0, puis <code>shutdown</code> sur l'interface Fa0/0 du routeur actif. Après quelques requêtes perdues (environ 10 s, délai <em>hold</em> par défaut), le routeur en veille devient actif et le ping reprend.</li>
+        </ul>
+
+        <!-- Points techniques à savoir expliquer -->
+        <h3>Points techniques</h3>
+        <ul>
+          <li><strong>Élection :</strong> sans priorité configurée, les deux routeurs ont la priorité 100. L'adresse IP la plus élevée l'emporte : Router1 (.254) devient actif.</li>
+          <li><strong>Rôle de RIP :</strong> si seule l'interface Fa0/0 de Router1 tombe, seul le groupe 1 bascule. Le serveur répond toujours via Router1, qui apprend grâce à RIP à passer par Router0 pour rejoindre le réseau des postes.</li>
+          <li><strong>Pour aller plus loin :</strong> <code>standby 1 priority 110</code> et <code>standby 1 preempt</code> permettent de choisir le routeur actif et de lui rendre la main après une panne.</li>
+        </ul>
+
+        <h3>Difficulté rencontrée et solution</h3>
+        <p>
+          <strong>Problème :</strong>
+          <span class="a-completer">À compléter (une difficulté propre à ce TP, différente de celle du DHCP)</span>
+        </p>
+        <p>
+          <strong>Cause trouvée et solution :</strong>
+          <span class="a-completer">À compléter</span>
+        </p>
+
+        <h3>Compétences du référentiel couvertes</h3>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Compétences couvertes par la réalisation HSRP</caption>
+            <thead>
+              <tr>
+                <th scope="col">Compétence (SISR)</th>
+                <th scope="col">Pourquoi cette réalisation la couvre</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Concevoir une solution d'infrastructure réseau</th>
+                <td>Architecture redondante : deux routeurs et une IP virtuelle par réseau.</td>
+              </tr>
+              <tr>
+                <th scope="row">Installer, tester et déployer une solution d'infrastructure réseau</th>
+                <td>Configuration de HSRP et de RIP v2 sur les deux routeurs.</td>
+              </tr>
+              <tr>
+                <th scope="row">Exploiter, dépanner et superviser une solution d'infrastructure réseau</th>
+                <td>Vérification des états HSRP et test de basculement en simulant une panne.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Preuves</h3>
+        <div class="grid">
+          <figure class="card">
+            <p class="a-completer">Capture à ajouter : hsrp-01-topologie.png</p>
+            <figcaption>Schéma du réseau avec IP réelles et virtuelles</figcaption>
+          </figure>
+          <figure class="card">
+            <p class="a-completer">Capture à ajouter : hsrp-04-router1-etat.png</p>
+            <figcaption>Router1 en état Active (show standby brief)</figcaption>
+          </figure>
+          <figure class="card">
+            <p class="a-completer">Capture à ajouter : hsrp-08-basculement.png</p>
+            <figcaption>Ping continu pendant le basculement</figcaption>
+          </figure>
+          <figure class="card">
+            <p class="a-completer">Capture à ajouter : hsrp-09-apres-panne.png</p>
+            <figcaption>Router0 devenu Active après la coupure</figcaption>
+          </figure>
+        </div>
+
+        <h3>Documentation</h3>
+        <p><span class="a-completer">À compléter : compte rendu PDF du TP HSRP (documents/tp-hsrp.pdf)</span></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================= PIED DE PAGE ======================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Contact :
+        <a href="mailto:davidelion1142@gmail.com">davidelion1142@gmail.com</a>
+        · Rosny-sous-Bois
+      </p>
+      <!-- L'année est mise à jour par js/main.js -->
+      <p>© <span id="annee">2026</span> David Elion · Portfolio BTS SIO SISR</p>
+    </div>
+  </footer>
+</body>
+</html>
