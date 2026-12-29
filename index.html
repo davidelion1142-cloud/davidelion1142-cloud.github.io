@@ -1,136 +1,136 @@
 <!DOCTYPE html>
 <!--
   ============================================================
-  Portfolio de David Elion – BTS SIO option SISR
+  PORTFOLIO DAVID ELION – BTS SIO SISR
   Fichier : index.html (page d'accueil)
-  Liens : css/style.css (style) et js/main.js (comportement)
-  Tous les chemins sont RELATIFS : le site fonctionne en local
-  et sur GitHub Pages.
+  Ce fichier contient uniquement la STRUCTURE (HTML).
+  Le style est dans css/style.css, le comportement dans js/main.js.
   ============================================================
 -->
 <html lang="fr">
 <head>
-  <!-- Encodage UTF-8 : affiche correctement les accents -->
+  <!-- Encodage : indispensable pour les accents -->
   <meta charset="UTF-8">
-  <!-- Adapte la page à la largeur de l'écran (mobile, tablette) -->
+  <!-- Adapte l'affichage à la largeur de l'écran (mobile) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Titre de l'onglet et description pour les moteurs de recherche -->
+  <!-- Titre et description : affichés dans l'onglet et sur Google -->
   <title>David Elion – Portfolio BTS SIO SISR</title>
   <meta name="description" content="Portfolio de David Elion, étudiant en BTS SIO option SISR à INSTA Paris, à la recherche d'une alternance en systèmes, réseaux et sécurité.">
 
-  <!-- Feuille de style unique du site -->
+  <!-- Feuille de style : chemin RELATIF (fonctionne sur le PC et sur GitHub Pages) -->
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Script chargé avec "defer" : il s'exécute une fois le HTML lu -->
-  <script src="js/main.js" defer></script>
+  <!-- Applique le thème mémorisé AVANT l'affichage, pour éviter un flash blanc -->
+  <script>
+    (function () {
+      var theme = localStorage.getItem("theme");
+      if (theme === "sombre") {
+        document.documentElement.setAttribute("data-theme", "sombre");
+      }
+    })();
+  </script>
 </head>
+
 <body>
+  <!-- Lien d'évitement : visible uniquement au clavier (touche Tab) -->
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
 
-  <!-- Lien d'évitement : permet aux utilisateurs du clavier
-       d'aller directement au contenu sans parcourir le menu -->
-  <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
-
-  <!-- ===================== EN-TÊTE ===================== -->
-  <header class="entete">
-    <div class="conteneur entete-interieur">
-
-      <!-- Logo : retour à l'accueil -->
-      <a class="logo" href="index.html" aria-label="David Elion, retour à l'accueil">
-        <span class="logo-initiales" aria-hidden="true">DE</span>
-        <span class="logo-texte">David Elion</span>
+  <!-- ========== EN-TÊTE ========== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- Logo : initiales + nom -->
+      <a class="logo" href="index.html" aria-label="Accueil – David Elion">
+        <span class="logo-mark" aria-hidden="true">DE</span>
+        <span class="logo-texte">David Elion<small>BTS SIO SISR</small></span>
       </a>
 
-      <!-- Bouton du menu mobile : aria-expanded indique s'il est ouvert -->
-      <button class="menu-bouton" id="menu-bouton" type="button"
-              aria-controls="menu" aria-expanded="false">
-        <span class="sr-only">Ouvrir le menu</span>
-        <span class="menu-barre" aria-hidden="true"></span>
-        <span class="menu-barre" aria-hidden="true"></span>
-        <span class="menu-barre" aria-hidden="true"></span>
-      </button>
+      <div class="header-actions">
+        <!-- Bouton du thème clair / sombre -->
+        <button class="theme-toggle" type="button" aria-label="Activer le thème sombre">🌙</button>
 
-      <!-- Navigation principale -->
-      <nav class="navigation" aria-label="Navigation principale">
-        <ul class="menu" id="menu">
-          <!-- aria-current="page" signale la page en cours -->
-          <li><a href="index.html" aria-current="page">Accueil</a></li>
-          <li><a href="entreprise.html">Alternance</a></li>
-          <li><a href="e5.html">E5</a></li>
-          <li><a href="veille.html">Veille</a></li>
-          <li><a href="e6.html">E6</a></li>
+        <!-- Bouton du menu mobile (caché si JavaScript est désactivé) -->
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+          <span class="nav-toggle-barre"></span>
+          <span class="sr-only">Ouvrir le menu</span>
+        </button>
+      </div>
+
+      <!-- Menu principal -->
+      <nav class="site-nav" id="menu-principal" aria-label="Menu principal">
+        <ul class="nav-list">
+          <!-- aria-current="page" : indique la page en cours aux lecteurs d'écran -->
+          <li><a class="nav-link" href="index.html" aria-current="page">Accueil</a></li>
+          <li><a class="nav-link" href="entreprise.html">Alternance</a></li>
+          <li><a class="nav-link" href="e5.html">E5</a></li>
+          <li><a class="nav-link" href="veille.html">Veille</a></li>
+          <li><a class="nav-link" href="e6.html">E6</a></li>
         </ul>
       </nav>
-
-      <!-- Bouton du thème clair / sombre -->
-      <button class="bouton-theme" id="bouton-theme" type="button"
-              aria-label="Activer le thème sombre">
-        <span aria-hidden="true">🌙</span>
-      </button>
     </div>
   </header>
 
-  <!-- ===================== CONTENU ===================== -->
-  <main id="contenu" tabindex="-1">
+  <!-- ========== CONTENU PRINCIPAL ========== -->
+  <main id="contenu">
 
-    <!-- ---------- 1. Accroche ---------- -->
-    <section class="hero" aria-labelledby="titre-hero">
-      <div class="conteneur hero-interieur">
-        <div class="hero-texte">
-          <p class="etiquette">// portfolio · BTS SIO SISR</p>
-          <h1 id="titre-hero">David Elion</h1>
+    <!-- ===== 1. Accroche ===== -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <!-- Emplacement de la photo (en attendant la vraie) -->
+        <div class="photo" role="img" aria-label="Photo de David Elion (à venir)">Photo<br>à venir</div>
+
+        <div>
+          <span class="eyebrow">portfolio</span>
+          <h1>David Elion</h1>
           <p class="hero-sous-titre">
-            Étudiant en BTS SIO option SISR à INSTA Paris,
-            <strong>à la recherche d'une alternance</strong>
-            en systèmes, réseaux et sécurité.
+            Étudiant en BTS SIO option SISR à INSTA Paris (2026-2028),
+            à la recherche d'une alternance en systèmes, réseaux et sécurité.
           </p>
-          <p class="hero-rythme">Rythme souhaité : 3 jours en entreprise / 2 jours à l'école</p>
-
           <div class="hero-actions">
-            <a class="bouton bouton-principal" href="entreprise.html">Voir ma recherche d'alternance</a>
-            <a class="bouton bouton-secondaire" href="#cv">Mon CV</a>
+            <a class="btn btn-primaire" href="entreprise.html">Ma recherche d'alternance</a>
+            <a class="btn btn-secondaire" href="#cv">Voir mon CV</a>
           </div>
-        </div>
 
-        <!-- Emplacement de la photo (à ajouter plus tard dans images/) -->
-        <div class="hero-photo">
-          <div class="photo-attente" role="img" aria-label="Photo de David Elion à venir">
-            <span aria-hidden="true">DE</span>
+          <!-- Chiffres clés : uniquement des faits vérifiables -->
+          <div class="stats">
+            <p class="stat"><span class="stat-nombre">3</span><span class="stat-libelle">certifications informatiques</span></p>
+            <p class="stat"><span class="stat-nombre">2</span><span class="stat-libelle">TP réseau documentés</span></p>
           </div>
-          <span class="a-completer">Photo à compléter</span>
         </div>
       </div>
     </section>
 
-    <!-- ---------- 2. À propos ---------- -->
-    <section class="section" id="a-propos" aria-labelledby="titre-a-propos">
-      <div class="conteneur">
-        <p class="etiquette">// à propos</p>
-        <h2 id="titre-a-propos">Qui suis-je ?</h2>
+    <!-- ===== 2. À propos ===== -->
+    <section class="section" id="a-propos">
+      <div class="container">
+        <span class="eyebrow">à propos</span>
+        <h2>Qui suis-je ?</h2>
+        <p class="section-intro">
+          Étudiant en Services Informatiques aux Organisations, je m'intéresse aux réseaux
+          et télécommunications, à la cybersécurité, au développement et à l'intelligence artificielle.
+        </p>
 
-        <div class="grille grille-2">
-          <article class="carte reveal">
-            <h3>Mon profil</h3>
-            <p>
-              Étudiant en Services Informatiques aux Organisations, je suis
-              intéressé par les réseaux et télécommunications, la cybersécurité,
-              le développement et l'intelligence artificielle.
-            </p>
-          </article>
-
-          <article class="carte reveal">
+        <div class="grid">
+          <article class="card">
             <h3>Pourquoi l'option SISR ?</h3>
             <p>
-              J'ai choisi l'option SISR parce que je m'intéresse aux réseaux
-              informatiques, à la maintenance et à l'administration des systèmes.
-              Je souhaite développer mes compétences pour savoir installer,
-              configurer et gérer des infrastructures informatiques.
+              J'ai choisi l'option SISR parce que je m'intéresse aux réseaux informatiques,
+              à la maintenance et à l'administration des systèmes. Je souhaite développer mes
+              compétences pour savoir installer, configurer et gérer des infrastructures informatiques.
             </p>
           </article>
 
-          <article class="carte reveal">
+          <article class="card">
+            <h3>Mon objectif</h3>
+            <p>
+              Après le BTS SIO, poursuivre en licence professionnelle ou en licence informatique,
+              puis en master informatique.
+            </p>
+          </article>
+
+          <article class="card">
             <h3>Mes atouts</h3>
-            <ul class="liste">
+            <ul>
               <li>Rigoureux et sérieux</li>
               <li>Réactif et curieux</li>
               <li>Persévérant et motivé</li>
@@ -138,14 +138,10 @@
             </ul>
           </article>
 
-          <article class="carte reveal">
-            <h3>Mon objectif</h3>
-            <p>
-              Après le BTS SIO, poursuivre en licence professionnelle ou en
-              licence informatique, puis en master informatique.
-            </p>
-            <h3>Centres d'intérêt</h3>
-            <ul class="liste">
+          <article class="card">
+            <h3>Langues et centres d'intérêt</h3>
+            <ul>
+              <li>Français : natif · Anglais : B1 · Espagnol : B1</li>
               <li>Lecture : romans, mangas, actualités</li>
               <li>Sport : football, musculation, course</li>
               <li>Informatique : nouvelles technologies</li>
@@ -155,181 +151,138 @@
       </div>
     </section>
 
-    <!-- ---------- 3. Parcours (frise chronologique) ---------- -->
-    <!-- <ol> : liste ORDONNÉE, car l'ordre des étapes a un sens -->
-    <section class="section section-alt" id="parcours" aria-labelledby="titre-parcours">
-      <div class="conteneur">
-        <p class="etiquette">// parcours</p>
-        <h2 id="titre-parcours">Formations et expériences</h2>
+    <!-- ===== 3. Parcours (frise chronologique) ===== -->
+    <section class="section" id="parcours">
+      <div class="container">
+        <span class="eyebrow">parcours</span>
+        <h2>Formations et expériences</h2>
 
+        <!-- Liste ORDONNÉE : l'ordre des étapes a un sens -->
         <ol class="frise">
-          <li class="frise-etape reveal">
-            <span class="frise-date">2022-2023</span>
-            <h3>Certification Pix</h3>
-            <p>Obtenue en classe de 3<sup>e</sup>.</p>
+          <li class="frise-item">
+            <time>2026 – 2028</time>
+            <h3>BTS Services Informatiques aux Organisations, option SISR</h3>
+            <p>INSTA Paris 5e · Niveau Bac+2 · Rythme alternance 3 jours entreprise / 2 jours école</p>
           </li>
-
-          <li class="frise-etape reveal">
-            <span class="frise-date">2023-2026</span>
-            <h3>Baccalauréat général</h3>
+          <li class="frise-item">
+            <time>2023 – 2026</time>
+            <h3>Baccalauréat général (obtenu en 2026)</h3>
+            <p>Lycée Charles de Gaulle, Rosny-sous-Bois · Spécialités Mathématiques et Physique-Chimie</p>
+          </li>
+          <li class="frise-item">
+            <time>Classe de seconde</time>
+            <h3>Stage chez KRYS (1 mois)</h3>
             <p>
-              Lycée Charles de Gaulle, Rosny-sous-Bois. Spécialités
-              Mathématiques et Physique-Chimie. Bac obtenu en 2026.
+              Découverte du fonctionnement d'une entreprise, participation aux activités quotidiennes,
+              sens du contact et de l'écoute, travail en équipe, ponctualité, réactivité,
+              apprentissage de logiciels.
             </p>
-          </li>
-
-          <li class="frise-etape reveal">
-            <span class="frise-date">Classe de seconde</span>
-            <h3>Stage chez KRYS, 1 mois</h3>
-            <ul class="liste">
-              <li>Découverte du fonctionnement et de l'organisation d'une entreprise</li>
-              <li>Observation et participation aux activités quotidiennes</li>
-              <li>Sens du contact, de l'écoute et du travail en équipe</li>
-              <li>Ponctualité et réactivité</li>
-              <li>Apprentissage de logiciels</li>
-            </ul>
-          </li>
-
-          <li class="frise-etape reveal">
-            <span class="frise-date">2026</span>
-            <h3>Formations Cisco</h3>
-            <p>Introduction à la cybersécurité et Notions de base sur les réseaux.</p>
-          </li>
-
-          <li class="frise-etape reveal">
-            <span class="frise-date">2026-2028</span>
-            <h3>BTS SIO, option SISR</h3>
-            <p>INSTA Paris 5<sup>e</sup>. Recherche d'alternance en cours.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- ---------- 4. Compétences ---------- -->
-    <!-- 3 niveaux honnêtes (notions / à l'aise / maîtrisé)
-         plutôt que des pourcentages impossibles à justifier -->
-    <section class="section" id="competences" aria-labelledby="titre-competences">
-      <div class="conteneur">
-        <p class="etiquette">// compétences</p>
-        <h2 id="titre-competences">Compétences</h2>
-        <p class="legende">
-          Niveaux : <span class="niveau">notions</span> → à l'aise → maîtrisé.
-          Ils évolueront au fil de ma formation.
+    <!-- ===== 4. Compétences par catégorie ===== -->
+    <section class="section" id="competences">
+      <div class="container">
+        <span class="eyebrow">compétences</span>
+        <h2>Compétences</h2>
+        <p class="section-intro">
+          Trois niveaux honnêtes : notions, à l'aise, maîtrisé. Je préfère des niveaux
+          que je peux justifier plutôt que des pourcentages.
         </p>
 
-        <div class="grille grille-3">
-          <article class="carte reveal">
+        <div class="grid">
+          <article class="card">
             <h3>Systèmes</h3>
-            <ul class="liste-competences">
+            <ul>
               <li>Windows <span class="niveau">notions</span></li>
               <li>Linux <span class="niveau">notions</span></li>
               <li>Installation et configuration de logiciels <span class="niveau">notions</span></li>
             </ul>
           </article>
-
-          <article class="carte reveal">
+          <article class="card">
             <h3>Réseaux</h3>
-            <ul class="liste-competences">
+            <ul>
               <li>Cisco Packet Tracer <span class="niveau">notions</span></li>
+              <li>DHCP, relais DHCP, HSRP (TP) <span class="niveau">notions</span></li>
             </ul>
           </article>
-
-          <article class="carte reveal">
-            <h3>Sécurité</h3>
-            <ul class="liste-competences">
+          <article class="card">
+            <h3>Sécurité et virtualisation</h3>
+            <ul>
               <li>pfSense <span class="niveau">notions</span></li>
-            </ul>
-          </article>
-
-          <article class="carte reveal">
-            <h3>Virtualisation</h3>
-            <ul class="liste-competences">
               <li>VMware <span class="niveau">notions</span></li>
             </ul>
           </article>
-
-          <article class="carte reveal">
-            <h3>Outils et développement</h3>
-            <ul class="liste-competences">
+          <article class="card">
+            <h3>Bureautique et programmation</h3>
+            <ul>
               <li>Word, Excel, PowerPoint <span class="niveau">notions</span></li>
               <li>Python <span class="niveau">notions</span></li>
               <li>Résolution de problèmes informatiques simples <span class="niveau">notions</span></li>
             </ul>
           </article>
-
-          <article class="carte reveal">
-            <h3>Langues</h3>
-            <ul class="liste-competences">
-              <li>Français <span class="niveau">natif</span></li>
-              <li>Anglais <span class="niveau">B1</span></li>
-              <li>Espagnol <span class="niveau">B1</span></li>
-            </ul>
-          </article>
         </div>
       </div>
     </section>
 
-    <!-- ---------- 5. Certifications ---------- -->
-    <section class="section section-alt" id="certifications" aria-labelledby="titre-certifications">
-      <div class="conteneur">
-        <p class="etiquette">// certifications</p>
-        <h2 id="titre-certifications">Certifications</h2>
+    <!-- ===== 5. Certifications ===== -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <span class="eyebrow">certifications</span>
+        <h2>Certifications</h2>
 
-        <div class="grille grille-3">
-          <article class="carte reveal">
-            <h3>Cisco : Introduction à la cybersécurité</h3>
+        <div class="grid">
+          <article class="card">
+            <h3>Cisco – Introduction à la cybersécurité</h3>
             <p>2026</p>
           </article>
-          <article class="carte reveal">
-            <h3>Cisco : Notions de base sur les réseaux</h3>
+          <article class="card">
+            <h3>Cisco – Notions de base sur les réseaux</h3>
             <p>2026</p>
           </article>
-          <article class="carte reveal">
+          <article class="card">
             <h3>Certification Pix</h3>
-            <p>2022-2023 · Score : <span class="a-completer">À compléter</span></p>
+            <p>2022-2023</p>
+          </article>
+          <article class="card">
+            <h3>Autres</h3>
+            <p>ASSR (attestation scolaire de sécurité routière)</p>
           </article>
         </div>
-
-        <p class="autres">Autres : Attestation de sécurité routière (ASSR).</p>
       </div>
     </section>
 
-    <!-- ---------- 6. CV ---------- -->
-    <section class="section" id="cv" aria-labelledby="titre-cv">
-      <div class="conteneur">
-        <p class="etiquette">// curriculum vitae</p>
-        <h2 id="titre-cv">Mon CV</h2>
-
-        <div class="carte carte-cv reveal">
-          <p>
-            Version web de mon CV, sans coordonnées téléphoniques.
-            Le fichier sera placé dans <code>documents/cv-david-elion.pdf</code>.
-          </p>
-          <!-- Le lien fonctionnera dès que le PDF sera déposé dans documents/ -->
-          <a class="bouton bouton-principal" href="documents/cv-david-elion.pdf" download>
-            Télécharger mon CV (PDF)
-          </a>
-          <span class="a-completer">PDF à déposer</span>
-        </div>
+    <!-- ===== 6. CV ===== -->
+    <section class="section" id="cv">
+      <div class="container">
+        <span class="eyebrow">cv</span>
+        <h2>Mon CV</h2>
+        <p class="section-intro">
+          Version web de mon CV (sans numéro de téléphone).
+          <span class="a-completer">À compléter : ajouter le PDF dans documents/</span>
+        </p>
+        <!-- download : propose le téléchargement du fichier -->
+        <a class="btn btn-primaire" href="documents/cv-david-elion.pdf" download>Télécharger mon CV (PDF)</a>
       </div>
     </section>
 
   </main>
 
-  <!-- ===================== PIED DE PAGE ===================== -->
-  <footer class="pied-de-page">
-    <div class="conteneur pied-interieur">
+  <!-- ========== PIED DE PAGE ========== -->
+  <footer class="site-footer">
+    <div class="container">
       <p>
-        Contact :
-        <a href="mailto:davidelion1142@gmail.com?subject=Proposition%20d%27alternance">davidelion1142@gmail.com</a>
+        Contact : <a href="mailto:davidelion1142@gmail.com">davidelion1142@gmail.com</a>
         · Rosny-sous-Bois
       </p>
-      <p>
-        <!-- L'année est mise à jour automatiquement par js/main.js -->
-        © <span id="annee">2026</span> David Elion · BTS SIO SISR · INSTA Paris
-      </p>
+      <!-- L'année est mise à jour automatiquement par js/main.js -->
+      <p>© <span id="annee">2026</span> David Elion – Portfolio BTS SIO SISR</p>
     </div>
   </footer>
 
+  <!-- Script en fin de page : le HTML est déjà chargé quand il s'exécute -->
+  <script src="js/main.js"></script>
 </body>
 </html>
